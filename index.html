@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Pro - Monetização</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --tiktok-pink: #ff0050;
+            --soft-pink: #fbcfe8;
+            --dark-bg: #000000;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .pink-button {
+            background-color: var(--soft-pink);
+            color: #000;
+        }
+
+        .pink-button:hover {
+            background-color: #f9a8d4;
+        }
+
+        .text-pink-accent {
+            color: var(--soft-pink);
+        }
+
+        .card-video:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #111;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: var(--soft-pink);
+            border-radius: 10px;
+        }
+
+        .page-fade {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Estilo do Player para garantir que o YouTube carregue */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        input:focus {
+            box-shadow: 0 0 0 2px var(--soft-pink);
+        }
+    </style>
+</head>
+<body class="custom-scrollbar">
+
+    <div id="app" class="min-h-screen">
+        <!-- Conteúdo dinâmico -->
+    </div>
+
+    <!-- Suporte WhatsApp -->
+    <a href="https://wa.me/258840000000" target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-2xl z-50 hover:scale-110 transition-transform">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <script>
+        // Aulas atualizadas com o novo vídeo fornecido para a Aula 1
+        const aulas = [
+            {
+                id: 1,
+                title: "1. Introdução à monetização no TikTok",
+                description: "Entenda como o algoritmo funciona e as diferentes formas de ser pago pela plataforma diretamente de Moçambique.",
+                thumbnail: "https://img.youtube.com/vi/7z3daj7o_qA/maxresdefault.jpg",
+                videoId: "7z3daj7o_qA" // Novo ID de vídeo atualizado
+            },
+            {
+                id: 2,
+                title: "2. Como criar uma conta estratégica",
+                description: "Configurações essenciais para que seu perfil seja reconhecido como criador de conteúdo.",
+                thumbnail: "https://images.unsplash.com/photo-1551817958-d143393c3917?auto=format&fit=crop&q=80&w=600",
+                videoId: "dQw4w9WgXcQ"
+            },
+            {
+                id: 3,
+                title: "3. Nichos que dão dinheiro no TikTok",
+                description: "Quais categorias têm maior CPM e facilidade de viralização hoje.",
+                thumbnail: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&q=80&w=600",
+                videoId: "dQw4w9WgXcQ"
+            },
+            {
+                id: 4,
+                title: "4. Como crescer rápido e ganhar seguidores",
+                description: "Técnicas de retenção e ganchos (hooks) para explodir na página 'Para Você'.",
+                thumbnail: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=600",
+                videoId: "dQw4w9WgXcQ"
+            },
+            {
+                id: 5,
+                title: "5. Formas de ganhar dinheiro (afiliados, vendas, etc.)",
+                description: "Além do fundo de criadores: aprenda a vender produtos e serviços.",
+                thumbnail: "https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&q=80&w=600",
+                videoId: "dQw4w9WgXcQ"
+            },
+            {
+                id: 6,
+                title: "6. Estratégia final para escalar ganhos",
+                description: "O passo a passo para transformar sua conta em um negócio lucrativo a longo prazo.",
+                thumbnail: "https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&q=80&w=600",
+                videoId: "dQw4w9WgXcQ"
+            }
+        ];
+
+        let currentUser = JSON.parse(localStorage.getItem('tiktok_user')) || null;
+        let view = currentUser ? 'dashboard' : 'login';
+        let currentLesson = null;
+
+        const app = document.getElementById('app');
+
+        function render() {
+            if (view === 'login') renderLogin();
+            else if (view === 'dashboard') renderDashboard();
+            else if (view === 'player') renderPlayer();
+            window.scrollTo(0, 0);
+        }
+
+        function renderLogin() {
+            app.innerHTML = `
+                <div class="flex flex-col items-center justify-center min-h-screen p-6 page-fade">
+                    <div class="w-full max-w-md bg-[#111] p-10 rounded-3xl border border-zinc-800 shadow-2xl">
+                        <div class="flex justify-center mb-6">
+                            <div class="bg-white p-3 rounded-2xl">
+                                <i class="fab fa-tiktok text-black text-4xl"></i>
+                            </div>
+                        </div>
+                        <h1 class="text-3xl font-bold text-center mb-2">Acesso ao Curso</h1>
+                        <p class="text-zinc-500 text-center mb-8">Monetização TikTok Profissional</p>
+                        <form id="loginForm" class="space-y-5">
+                            <input type="email" id="email" required placeholder="E-mail" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-5 py-4 text-white outline-none">
+                            <input type="tel" id="phone" required placeholder="Telefone" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-5 py-4 text-white outline-none">
+                            <button type="submit" class="w-full pink-button py-4 rounded-xl font-bold text-lg active:scale-95 transition-all">ACESSAR PORTAL</button>
+                        </form>
+                    </div>
+                </div>
+            `;
+            document.getElementById('loginForm').onsubmit = (e) => {
+                e.preventDefault();
+                currentUser = { email: e.target.email.value, phone: e.target.phone.value };
+                localStorage.setItem('tiktok_user', JSON.stringify(currentUser));
+                view = 'dashboard'; render();
+            };
+        }
+
+        function renderDashboard() {
+            app.innerHTML = `
+                <nav class="bg-black/90 backdrop-blur-lg sticky top-0 z-40 px-6 py-5 flex justify-between items-center border-b border-zinc-900">
+                    <div class="flex items-center gap-2">
+                        <i class="fab fa-tiktok text-xl text-pink-accent"></i>
+                        <span class="font-bold">TIKTOK PRO</span>
+                    </div>
+                    <button onclick="logout()" class="text-xs text-zinc-500 uppercase font-bold">Sair</button>
+                </nav>
+                <main class="max-w-6xl mx-auto p-6 page-fade">
+                    <h1 class="text-2xl font-bold mb-8">Bem-vindo(a) ao Curso</h1>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${aulas.map(aula => `
+                            <div onclick="openLesson(${aula.id})" class="card-video bg-zinc-900 rounded-2xl overflow-hidden cursor-pointer border border-zinc-800">
+                                <img src="${aula.thumbnail}" class="w-full aspect-video object-cover" onerror="this.src='https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&q=80&w=600'">
+                                <div class="p-5">
+                                    <h4 class="font-bold mb-3">${aula.title}</h4>
+                                    <button class="w-full py-2 pink-button rounded-lg text-sm font-bold">Assistir</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </main>
+            `;
+        }
+
+        function renderPlayer() {
+            const next = aulas.find(a => a.id === currentLesson.id + 1);
+            app.innerHTML = `
+                <div class="min-h-screen bg-black page-fade">
+                    <div class="p-4 bg-zinc-900 flex items-center gap-4 border-b border-zinc-800">
+                        <button onclick="view='dashboard'; render()" class="w-10 h-10 flex items-center justify-center rounded-full bg-zinc-800 hover:bg-pink-accent hover:text-black transition-all">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <h2 class="font-bold text-sm truncate">${currentLesson.title}</h2>
+                    </div>
+
+                    <div class="max-w-5xl mx-auto">
+                        <div class="video-container">
+                            <iframe 
+                                src="https://www.youtube.com/embed/${currentLesson.videoId}?autoplay=1&rel=0&modestbranding=1" 
+                                allowfullscreen
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin">
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <div class="max-w-4xl mx-auto p-6">
+                        <h1 class="text-2xl font-bold mb-3">${currentLesson.title}</h1>
+                        <p class="text-zinc-400 mb-8">${currentLesson.description}</p>
+                        
+                        ${next ? `
+                            <button onclick="openLesson(${next.id})" class="w-full pink-button py-4 rounded-xl font-bold mb-8 transition-all active:scale-95">PRÓXIMA AULA</button>
+                        ` : ''}
+
+                        <div class="space-y-3">
+                            <h3 class="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4">Lista de Aulas</h3>
+                            ${aulas.map(a => `
+                                <div onclick="openLesson(${a.id})" class="flex items-center gap-4 p-3 rounded-xl border ${a.id === currentLesson.id ? 'border-pink-accent bg-pink-accent/5' : 'border-zinc-800'} cursor-pointer">
+                                    <div class="w-10 h-10 rounded bg-zinc-800 flex items-center justify-center font-bold text-xs">${a.id}</div>
+                                    <span class="text-sm font-medium">${a.title}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openLesson(id) {
+            currentLesson = aulas.find(a => a.id === id);
+            view = 'player';
+            render();
+        }
+
+        function logout() {
+            localStorage.removeItem('tiktok_user');
+            currentUser = null;
+            view = 'login';
+            render();
+        }
+
+        window.onload = render;
+    </script>
+</body>
+</html>
